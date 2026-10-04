@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const colours = [
+	{ name: 'sage', hex: '#A6BBA8', use: 'Background', swatch: 'bg-sage', daisy: 'base-100' },
+	{ name: 'moss', hex: '#718073', use: 'Footer background', swatch: 'bg-moss', daisy: 'base-200' },
+	{ name: 'ash', hex: '#595959', use: 'Card border', swatch: 'bg-ash', daisy: 'base-300' },
+];
+---
+
+<Layout title="snek — style check">
+	<main class="flex-1 mx-auto w-full max-w-4xl p-6 space-y-10">
+		<h1 class="font-pixel text-2xl leading-relaxed">snek</h1>
+
+		<section class="space-y-4">
+			<h2 class="font-pixel text-sm">Fonts</h2>
+			<div class="card card-border bg-base-100">
+				<div class="card-body">
+					<p class="text-xs opacity-70">font-pixel — Press Start 2P</p>
+					<p class="font-pixel text-lg leading-loose">The quick brown fox jumps over the lazy dog</p>
+				</div>
+			</div>
+			<div class="card card-border bg-base-100">
+				<div class="card-body">
+					<p class="text-xs opacity-70">font-grotesk — Space Grotesk (also the default font-sans)</p>
+					<p class="font-grotesk text-2xl">The quick brown fox jumps over the lazy dog</p>
+					<p class="font-grotesk text-2xl font-bold">The quick brown fox jumps over the lazy dog (bold)</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="space-y-4">
+			<h2 class="font-pixel text-sm">Colours</h2>
+			<div class="grid gap-4 sm:grid-cols-3">
+				{colours.map((c) => (
+					<div class="card card-border bg-base-100 overflow-hidden">
+						<div class={`h-24 ${c.swatch}`} />
+						<div class="card-body p-4 gap-1">
+							<p class="font-pixel text-xs">{c.name}</p>
+							<p class="font-mono text-sm">{c.hex}</p>
+							<p class="text-sm">{c.use}</p>
+							<p class="text-xs opacity-70">bg-{c.name} · daisyUI {c.daisy}</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="space-y-4">
+			<h2 class="font-pixel text-sm">daisyUI components</h2>
+			<div class="flex flex-wrap gap-2">
+				<button class="btn btn-primary">Primary</button>
+				<button class="btn btn-secondary">Secondary</button>
+				<button class="btn btn-accent">Accent</button>
+				<button class="btn btn-neutral">Neutral</button>
+				<span class="badge badge-neutral">badge</span>
+			</div>
+			<div class="card card-border bg-base-100 w-80">
+				<div class="card-body">
+					<h3 class="card-title font-pixel text-sm">Card</h3>
+					<p>daisyUI card with <code>card-border</code> — the border uses ash (#595959).</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer footer-center bg-base-200 p-6">
+		<p class="font-pixel text-xs">Footer — moss (#718073)</p>
+	</footer>
+</Layout>
